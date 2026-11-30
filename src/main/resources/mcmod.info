@@ -1,0 +1,16 @@
+[
+{
+  "modid": "mc35856fix",
+  "name": "MC-35856-Fix",
+  "description": "Prevents overlapping background music when a track is still waiting for the sound engine to start it.",
+  "version": "1.0",
+  "mcversion": "1.12.2",
+  "url": "https://mojira.dev/MC-35856",
+  "updateUrl": "",
+  "authorList": ["l309357"],
+  "credits": "Causefficts",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
