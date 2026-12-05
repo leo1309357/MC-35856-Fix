@@ -1,0 +1,30 @@
+name: Check MC version match
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  version-match:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check version consistency
+        run: |
+          BASE="${{ github.base_ref }}"
+          HEAD="${{ github.head_ref }}"
+          echo "Target(base): $BASE"
+          echo "Source(head): $HEAD"
+
+          # 目标是 1.12.2，则来源分支必须以 1.12.2- 开头
+          if [[ "$BASE" == "1.12.2" ]]; then
+            if [[ "$HEAD" != 1.12.2-* ]]; then
+              echo "::error::禁止跨版本合并：目标 1.12.2，但来源分支 $HEAD 不属于 1.12.2 系列"
+              exit 1
+            fi
+          elif [[ "$BASE" == "1.16.5" ]]; then
+            if [[ "$HEAD" != 1.16.5-* ]]; then
+              echo "::error::禁止跨版本合并：目标 1.16.5，但来源分支 $HEAD 不属于 1.16.5 系列"
+              exit 1
+            fi
+          fi
+
+          echo "✅ 版本匹配，可以继续"
