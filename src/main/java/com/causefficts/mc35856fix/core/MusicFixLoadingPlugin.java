@@ -1,11 +1,11 @@
 package com.causefficts.mc35856fix.core;
 
 import java.util.Map;
-import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
-import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.Name("MC-35856-Fix")
-@IFMLLoadingPlugin.MCVersion("1.12.2")
+@IFMLLoadingPlugin.MCVersion("1.7.10")
 @IFMLLoadingPlugin.SortingIndex(1001) // Run after Forge's runtime deobfuscation.
 @IFMLLoadingPlugin.TransformerExclusions("com.causefficts.mc35856fix.core")
 public final class MusicFixLoadingPlugin implements IFMLLoadingPlugin
